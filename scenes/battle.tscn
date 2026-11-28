@@ -1,0 +1,509 @@
+[gd_scene format=3 uid="uid://kla4vbnppyha"]
+
+[ext_resource type="Script" uid="uid://igtalbjn0shp" path="res://scripts/battle/battle_controller.gd" id="1_bc"]
+[ext_resource type="Script" uid="uid://br3udroxwu0jy" path="res://scripts/battle/player_combatant.gd" id="2_pc"]
+[ext_resource type="Script" uid="uid://ggtvj2wj0n3s" path="res://scripts/battle/enemy_combatant.gd" id="3_ec"]
+[ext_resource type="Script" uid="uid://ranv0jykadmp" path="res://scripts/battle/unit_animation_player.gd" id="4_anim"]
+[ext_resource type="Script" uid="uid://dbkcai0j177iq" path="res://scripts/ui/battle_hud.gd" id="5_hud"]
+
+[node name="Battle" type="Control" unique_id=1688967476]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bc")
+
+[node name="PlayerCombatant" type="Node" parent="." unique_id=1254549825]
+unique_name_in_owner = true
+script = ExtResource("2_pc")
+max_hp = 40
+
+[node name="EnemyCombatant" type="Node" parent="." unique_id=1799141577]
+unique_name_in_owner = true
+script = ExtResource("3_ec")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1742602109]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.04, 0.05, 0.08, 1)
+
+[node name="BgOverlay" type="ColorRect" parent="." unique_id=404222521]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.08, 0.06, 0.1, 0.3)
+
+[node name="FloatTextLayer" type="Control" parent="." unique_id=960395403]
+unique_name_in_owner = true
+z_index = 15
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ResultOverlay" type="Control" parent="." unique_id=1537990376]
+unique_name_in_owner = true
+visible = false
+z_index = 20
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ResultOverlay" unique_id=1714329249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="ResultPanel" type="PanelContainer" parent="ResultOverlay" unique_id=886452276]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="ResultOverlay/ResultPanel" unique_id=976891463]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="RVBox" type="VBoxContainer" parent="ResultOverlay/ResultPanel/Margin" unique_id=1175428628]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResultTitleLabel" type="Label" parent="ResultOverlay/ResultPanel/Margin/RVBox" unique_id=860210143]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "胜利！"
+horizontal_alignment = 1
+
+[node name="ResultToMenuButton" type="Button" parent="ResultOverlay/ResultPanel/Margin/RVBox" unique_id=451198409]
+unique_name_in_owner = true
+layout_mode = 2
+text = "继续"
+
+[node name="MainContainer" type="MarginContainer" parent="." unique_id=2052068942]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="MainVBox" type="VBoxContainer" parent="MainContainer" unique_id=1211827606]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopArea" type="HBoxContainer" parent="MainContainer/MainVBox" unique_id=235826986]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="PlayerStatsPanel" type="VBoxContainer" parent="MainContainer/MainVBox/TopArea" unique_id=1605147801]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="PlayerHpLabel" type="Label" parent="MainContainer/MainVBox/TopArea/PlayerStatsPanel" unique_id=907524441]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.78, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "己方血量"
+
+[node name="PlayerHpBar" type="ProgressBar" parent="MainContainer/MainVBox/TopArea/PlayerStatsPanel" unique_id=1522657402]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 26)
+layout_mode = 2
+max_value = 40.0
+value = 40.0
+show_percentage = false
+
+[node name="PlayerHpText" type="Label" parent="MainContainer/MainVBox/TopArea/PlayerStatsPanel" unique_id=2044236324]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "40 / 40"
+
+[node name="PlayerBuffRow" type="HBoxContainer" parent="MainContainer/MainVBox/TopArea/PlayerStatsPanel" unique_id=1640312535]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PlayerEnergyLabel" type="Label" parent="MainContainer/MainVBox/TopArea/PlayerStatsPanel" unique_id=2082565900]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "能量 5/5"
+
+[node name="TopCenter" type="VBoxContainer" parent="MainContainer/MainVBox/TopArea" unique_id=211641960]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="PhaseInfoRow" type="HBoxContainer" parent="MainContainer/MainVBox/TopArea/TopCenter" unique_id=606779255]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="TurnPhaseLabel" type="Label" parent="MainContainer/MainVBox/TopArea/TopCenter/PhaseInfoRow" unique_id=880258656]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.9, 0.88, 0.82, 1)
+theme_override_font_sizes/font_size = 18
+text = "① 准备阶段"
+
+[node name="RoundLabel" type="Label" parent="MainContainer/MainVBox/TopArea/TopCenter/PhaseInfoRow" unique_id=240221231]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+text = "第 1 轮"
+
+[node name="HandCapLabel" type="Label" parent="MainContainer/MainVBox/TopArea/TopCenter/PhaseInfoRow" unique_id=1083034938]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.82, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "手牌 0/10"
+
+[node name="EnemyHandLabel" type="Label" parent="MainContainer/MainVBox/TopArea/TopCenter" unique_id=439442177]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "敌方手牌"
+horizontal_alignment = 1
+
+[node name="EnemyHandArea" type="HBoxContainer" parent="MainContainer/MainVBox/TopArea/TopCenter" unique_id=1181469458]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="EnemyStatsPanel" type="VBoxContainer" parent="MainContainer/MainVBox/TopArea" unique_id=956534347]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+
+[node name="EnemyHpLabel" type="Label" parent="MainContainer/MainVBox/TopArea/EnemyStatsPanel" unique_id=924064349]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.42, 0.42, 1)
+theme_override_font_sizes/font_size = 14
+text = "敌方血量"
+horizontal_alignment = 2
+
+[node name="EnemyHpBar" type="ProgressBar" parent="MainContainer/MainVBox/TopArea/EnemyStatsPanel" unique_id=857858530]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 26)
+layout_mode = 2
+max_value = 30.0
+value = 30.0
+show_percentage = false
+
+[node name="EnemyHpText" type="Label" parent="MainContainer/MainVBox/TopArea/EnemyStatsPanel" unique_id=715726496]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "30 / 30"
+horizontal_alignment = 2
+
+[node name="EnemyBuffRow" type="HBoxContainer" parent="MainContainer/MainVBox/TopArea/EnemyStatsPanel" unique_id=1952354066]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 2
+
+[node name="EnemyEnergyLabel" type="Label" parent="MainContainer/MainVBox/TopArea/EnemyStatsPanel" unique_id=1718755228]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.75, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "能量 5/5"
+horizontal_alignment = 2
+
+[node name="MidArea" type="HBoxContainer" parent="MainContainer/MainVBox" unique_id=1804690889]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="DeckPanel" type="VBoxContainer" parent="MainContainer/MainVBox/MidArea" unique_id=1059736313]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_constants/separation = 4
+
+[node name="DeckTitle" type="Label" parent="MainContainer/MainVBox/MidArea/DeckPanel" unique_id=858049779]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "牌库"
+horizontal_alignment = 1
+
+[node name="DeckIcon" type="PanelContainer" parent="MainContainer/MainVBox/MidArea/DeckPanel" unique_id=655644386]
+custom_minimum_size = Vector2(96, 138)
+layout_mode = 2
+
+[node name="DeckIconLabel" type="Label" parent="MainContainer/MainVBox/MidArea/DeckPanel/DeckIcon" unique_id=424298551]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.35, 0.45, 0.65, 1)
+theme_override_font_sizes/font_size = 42
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeckCountLabel" type="Label" parent="MainContainer/MainVBox/MidArea/DeckPanel" unique_id=75809477]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="SolitaireZone" type="VBoxContainer" parent="MainContainer/MainVBox/MidArea" unique_id=342399159]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_override_constants/separation = 10
+
+[node name="SolitaireLabel" type="Label" parent="MainContainer/MainVBox/MidArea/SolitaireZone" unique_id=1614624279]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.78, 0.85, 1)
+theme_override_font_sizes/font_size = 15
+text = "共用接龙区（按花色 A→K）"
+horizontal_alignment = 1
+
+[node name="SolitaireArea" type="HBoxContainer" parent="MainContainer/MainVBox/MidArea/SolitaireZone" unique_id=1090870079]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="DiscardPanel" type="VBoxContainer" parent="MainContainer/MainVBox/MidArea" unique_id=425753524]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_constants/separation = 4
+
+[node name="DiscardTitle" type="Label" parent="MainContainer/MainVBox/MidArea/DiscardPanel" unique_id=698688674]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.45, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "弃牌区"
+horizontal_alignment = 1
+
+[node name="DiscardIcon" type="PanelContainer" parent="MainContainer/MainVBox/MidArea/DiscardPanel" unique_id=367441400]
+custom_minimum_size = Vector2(96, 138)
+layout_mode = 2
+
+[node name="DiscardIconLabel" type="Label" parent="MainContainer/MainVBox/MidArea/DiscardPanel/DiscardIcon" unique_id=632927047]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.55, 0.35, 0.4, 1)
+theme_override_font_sizes/font_size = 42
+text = "◆"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DiscardCountLabel" type="Label" parent="MainContainer/MainVBox/MidArea/DiscardPanel" unique_id=344662914]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "0"
+horizontal_alignment = 1
+
+[node name="BottomArea" type="HBoxContainer" parent="MainContainer/MainVBox" unique_id=949941908]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="LeftSpacer" type="Control" parent="MainContainer/MainVBox/BottomArea" unique_id=2020202020]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.6
+mouse_filter = 2
+
+[node name="HandAreaContainer" type="VBoxContainer" parent="MainContainer/MainVBox/BottomArea" unique_id=2088378400]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 7.0
+theme_override_constants/separation = 6
+
+[node name="HandLabel" type="Label" parent="MainContainer/MainVBox/BottomArea/HandAreaContainer" unique_id=1315898873]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.65, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "你的手牌"
+
+[node name="HandScroll" type="ScrollContainer" parent="MainContainer/MainVBox/BottomArea/HandAreaContainer" unique_id=1379889561]
+custom_minimum_size = Vector2(0, 230)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 2
+
+[node name="HandArea" type="HBoxContainer" parent="MainContainer/MainVBox/BottomArea/HandAreaContainer/HandScroll" unique_id=1305027705]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CardHintLabel" type="Label" parent="MainContainer/MainVBox/BottomArea/HandAreaContainer" unique_id=1458673776]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.95, 1)
+theme_override_font_sizes/font_size = 16
+text = "悬停手牌查看效果。"
+autowrap_mode = 3
+horizontal_alignment = 1
+
+[node name="ButtonSpacer" type="Control" parent="MainContainer/MainVBox/BottomArea" unique_id=1919191919]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.0
+mouse_filter = 2
+
+[node name="ButtonPanel" type="VBoxContainer" parent="MainContainer/MainVBox/BottomArea" unique_id=19836241]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_stretch_ratio = 0.5
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PhaseButton" type="Button" parent="MainContainer/MainVBox/BottomArea/ButtonPanel" unique_id=256876130]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "结束回合"
+
+[node name="SkipCounterButton" type="Button" parent="MainContainer/MainVBox/BottomArea/ButtonPanel" unique_id=634038358]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(160, 46)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "跳过反制"
+
+[node name="QuitButton" type="Button" parent="MainContainer/MainVBox/BottomArea/ButtonPanel" unique_id=1084381035]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "退出关卡"
+
+[node name="BattleHUD" type="Control" parent="MainContainer/MainVBox" unique_id=2140728662]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_hud")
+
+[node name="PlayerBattleArea" type="HBoxContainer" parent="MainContainer/MainVBox" unique_id=2138072484]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="PlayerNode" type="VBoxContainer" parent="MainContainer/MainVBox/PlayerBattleArea" unique_id=709244324]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="PlayerTag" type="Label" parent="MainContainer/MainVBox/PlayerBattleArea/PlayerNode" unique_id=473521998]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "己方"
+
+[node name="PlayerBattleVisual" type="Control" parent="MainContainer/MainVBox/PlayerBattleArea/PlayerNode" unique_id=1681072057]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+
+[node name="PlayerSprite" type="ColorRect" parent="MainContainer/MainVBox/PlayerBattleArea/PlayerNode/PlayerBattleVisual" unique_id=1238052477]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.45, 0.85, 1)
+
+[node name="PlayerBattleAnim" type="AnimationPlayer" parent="MainContainer/MainVBox/PlayerBattleArea/PlayerNode/PlayerBattleVisual" unique_id=349937038]
+unique_name_in_owner = true
+script = ExtResource("4_anim")
+
+[node name="EnemyNode" type="VBoxContainer" parent="MainContainer/MainVBox/PlayerBattleArea" unique_id=420164756]
+layout_mode = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="EnemyTag" type="Label" parent="MainContainer/MainVBox/PlayerBattleArea/EnemyNode" unique_id=2104046351]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "敌方"
+
+[node name="EnemyBattleVisual" type="Control" parent="MainContainer/MainVBox/PlayerBattleArea/EnemyNode" unique_id=1177364434]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 80)
+layout_mode = 2
+
+[node name="EnemySprite" type="ColorRect" parent="MainContainer/MainVBox/PlayerBattleArea/EnemyNode/EnemyBattleVisual" unique_id=2128695683]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.8, 0.25, 0.22, 1)
+
+[node name="EnemyBattleAnim" type="AnimationPlayer" parent="MainContainer/MainVBox/PlayerBattleArea/EnemyNode/EnemyBattleVisual" unique_id=343022771]
+unique_name_in_owner = true
+script = ExtResource("4_anim")
+hit_sprite_name = "EnemySprite"

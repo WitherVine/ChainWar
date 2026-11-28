@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://de5crlh71361k"]
+
+[ext_resource type="Script" uid="uid://m8h0310d0276" path="res://scripts/ui/select_level_controller.gd" id="1_sl"]
+
+[node name="SelectLevel" type="Control" unique_id=1594140589]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sl")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1886041666]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=815539624]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="VBox" type="VBoxContainer" parent="Margin" unique_id=76721058]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Margin/VBox" unique_id=1612641442]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "选择关卡"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/VBox" unique_id=684289026]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LevelList" type="VBoxContainer" parent="Margin/VBox/Scroll" unique_id=115320812]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="BackButton" type="Button" parent="Margin/VBox" unique_id=215075251]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "返回主菜单"

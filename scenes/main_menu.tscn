@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://c15f8hf3mcx4x"]
+
+[ext_resource type="Script" uid="uid://bf5h15yn0s8hf" path="res://scripts/ui/main_menu_controller.gd" id="1_mm"]
+
+[node name="MainMenu" type="Control" unique_id=1788034493]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=315503786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.14, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=2011141779]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+metadata/_edit_group_ = true
+metadata/_edit_use_anchors_ = true
+
+[node name="VBox" type="VBoxContainer" parent="Center" unique_id=1100997122]
+custom_minimum_size = Vector2(460, 300)
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Center/VBox" unique_id=561250601]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "链战"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Center/VBox" unique_id=228853279]
+custom_minimum_size = Vector2(380, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "  扑克接龙 | 削减敌方血量获胜"
+horizontal_alignment = 1
+
+[node name="SelectLevelButton" type="Button" parent="Center/VBox" unique_id=180122354]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "教学模式"
+
+[node name="ChallengeButton" type="Button" parent="Center/VBox" unique_id=300000001]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "挑战模式"
+
+[node name="MultiplayerButton" type="Button" parent="Center/VBox" unique_id=400000001]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "局域网联机"
+
+[node name="DeckBuilderButton" type="Button" parent="Center/VBox" unique_id=392604788]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "战前配卡"
+
+[node name="GameplayGuideButton" type="Button" parent="Center/VBox" unique_id=987654321]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "玩法介绍"
+
+[node name="QuitButton" type="Button" parent="Center/VBox" unique_id=1456552223]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+text = "退出游戏"

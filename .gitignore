@@ -1,0 +1,16 @@
+# Godot 缓存与导入产物
+.godot/
+
+# 导出产物（二进制发版走 GitHub Release 附件）
+*.pck
+*.exe
+export/
+export_credentials.cfg
+
+# 系统与编辑器杂物
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log

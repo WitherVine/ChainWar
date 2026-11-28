@@ -1,0 +1,35 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="链战"
+config/description="链战 - 扑克接龙卡牌对战"
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.6")
+config/version_major=1
+config/version_minor=0
+config/version_patch=0
+
+[autoload]
+
+GameFlow="*res://scripts/autoload/game_flow.gd"
+BattleAudio="*res://scripts/autoload/battle_audio.gd"
+
+[display]
+
+window/size/width=1280
+window/size/height=720
+window/title="链战"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/gl_compatibility/max_texture_size=4096

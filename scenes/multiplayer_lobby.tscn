@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://dlobby000001"]
+
+[ext_resource type="Script" path="res://scripts/ui/lobby_controller.gd" id="1_lc"]
+
+[node name="MultiplayerLobby" type="Control" unique_id=1760000001]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lc")
+
+[node name="Bg" type="ColorRect" parent="." unique_id=1760000002]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.11, 0.14, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1760000003]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="MainVBox" type="VBoxContainer" parent="Center" unique_id=1760000004]
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="Center/MainVBox" unique_id=1760000005]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.95, 0.85, 0.35, 1)
+text = "局域网联机"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Center/MainVBox" unique_id=1760000006]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.75, 0.78, 0.85, 1)
+text = "选择创建房间或加入房间"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="MenuSection" type="HBoxContainer" parent="Center/MainVBox" unique_id=1760000015]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="HostButton" type="Button" parent="Center/MainVBox/MenuSection" unique_id=1760000008]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "创建房间"
+
+[node name="JoinButton" type="Button" parent="Center/MainVBox/MenuSection" unique_id=1760000009]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 56)
+layout_mode = 2
+text = "加入房间"
+
+[node name="PortRow" type="HBoxContainer" parent="Center/MainVBox" unique_id=1760000022]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="PortLabel" type="Label" parent="Center/MainVBox/PortRow" unique_id=1760000023]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.72, 0.78, 1)
+text = "端口号："
+
+[node name="PortInput" type="LineEdit" parent="Center/MainVBox/PortRow" unique_id=1760000024]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 40)
+layout_mode = 2
+text = "4242"
+placeholder_text = "4242"
+
+[node name="HostSection" type="VBoxContainer" parent="Center/MainVBox" unique_id=1760000016]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="HostIpLabel" type="Label" parent="Center/MainVBox/HostSection" unique_id=1760000030]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.95, 0.75, 0.3, 1)
+text = "你的 IP：---"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="HostInfo" type="Label" parent="Center/MainVBox/HostSection" unique_id=1760000025]
+layout_mode = 2
+custom_minimum_size = Vector2(440, 40)
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 1)
+text = "本机将会作为主机，等待另一位玩家加入。"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="JoinSection" type="VBoxContainer" parent="Center/MainVBox" unique_id=1760000017]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="JoinInfo" type="Label" parent="Center/MainVBox/JoinSection" unique_id=1760000031]
+layout_mode = 2
+custom_minimum_size = Vector2(440, 24)
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.5, 0.6, 0.75, 1)
+text = "输入对方主机显示的 IP 地址进行连接"
+horizontal_alignment = 1
+
+[node name="IpRow" type="HBoxContainer" parent="Center/MainVBox/JoinSection" unique_id=1760000019]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="IpLabel" type="Label" parent="Center/MainVBox/JoinSection/IpRow" unique_id=1760000020]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7, 0.72, 0.78, 1)
+text = "对方IP："
+
+[node name="IpInput" type="LineEdit" parent="Center/MainVBox/JoinSection/IpRow" unique_id=1760000021]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 40)
+layout_mode = 2
+text = "192.168."
+placeholder_text = "192.168.x.x"
+
+[node name="ConnectButton" type="Button" parent="Center/MainVBox/JoinSection" unique_id=1760000032]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "连接"
+
+[node name="StartButton" type="Button" parent="Center/MainVBox" unique_id=1760000013]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(220, 56)
+layout_mode = 2
+text = "开始对战"
+
+[node name="BackButton" type="Button" parent="Center/MainVBox" unique_id=1760000014]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+text = "返回主菜单"
