@@ -26,15 +26,15 @@
 
 ## 运行
 
-需要 [Godot 4.6](https://godotengine.org/download)（标准版即可）。
+**直接玩**：到 [Releases](https://github.com/WitherVine/ChainWar/releases) 下载 `ChainWar.exe` 和 `ChainWar.pck`，放在同一个文件夹里，双击 exe 即可（Windows 64 位）。
+
+**从源码跑**：需要 [Godot 4.6](https://godotengine.org/download)（标准版即可）。
 
 ```
-git clone <仓库地址>
-cd godot_card_battle
+git clone https://github.com/WitherVine/ChainWar.git
+cd ChainWar
 # 用 Godot 导入 project.godot，按 F5
 ```
-
-也可以直接双击根目录的 `ChainWar.console.exe`（要和 `ChainWar.pck` 放在同一目录）。
 
 ## 目录
 
